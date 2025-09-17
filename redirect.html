@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting to App...</title>
+    <script>
+        function getQueryParam(key) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(key);
+        }
+
+        function openAppOrRedirect() {
+            const target = getQueryParam("target") || "home";
+            const id = getQueryParam("id") || "";
+
+            const deepLink = `srimandir://${target}?id=${id}`;
+            const referrerRaw = `target=${target}&id=${id}`;
+            const referrerEncoded = encodeURIComponent(referrerRaw);
+            const playStoreUrl = `https://play.google.com/store/apps/details?id=com.mandir&referrer=${referrerEncoded}`;
+
+            window.location = deepLink;
+
+            setTimeout(function () {
+                window.location = playStoreUrl;
+            }, 1500);
+        }
+    </script>
+</head>
+<body onload="openAppOrRedirect()">
+    <p>Redirecting to the app...</p>
+</body>
+</html>
